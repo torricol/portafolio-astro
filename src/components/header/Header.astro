@@ -1,26 +1,17 @@
 ---
-
+import Button from "@shared/components/Button.astro";
+import NavMenu from "./NavMenu.astro";
+import menuData from "./menuData.json";
+import ThemeIcon from "@components/ThemeIcon.astro";
 ---
 
-<header class="flex items-center justify-between p-4 w-full shadow">
-    <p class="header-logo">Logo</p>
-    <nav>
-        <ul>
-            <li>
-                <a href="">About</a>
-            </li>
-            <li>
-                <a href="">About</a>
-            </li>
-            <li>
-                <a href="">About</a>
-            </li>
-        </ul>
-    </nav>
-    <button>Cambiar tema</button>
-    <a
-        href="/docs/file.pdf"
-        class="p-1 bg-black text-white dark:bg-white dark:text-black rounded-sm"
-        >Descarga CV</a
-    >
+<header
+    class="flex items-center justify-between py-4 px-30 w-full shadow shadow-secondary/10 bg-primary"
+>
+    <p class="font-bold text-xl">Logo</p>
+    <div class="flex gap-5 items-center">
+        <NavMenu {menuData} />
+        <ThemeIcon />
+        <Button label="Descargar CV" href="/docs/file.pdf" />
+    </div>
 </header>

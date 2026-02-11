@@ -1,0 +1,26 @@
+---
+interface MenuItem {
+    label: string;
+    href: string;
+}
+
+interface Props {
+    menuData: MenuItem[];
+}
+
+const { menuData } = Astro.props as Props;
+---
+
+<nav class="">
+    <ul
+        class="flex items-center w-full gap-6 *:text-gray-600 dark:*text-gray-300 *:font-medium"
+    >
+        {
+            menuData.map((item) => (
+                <li>
+                    <a href={item.href}>{item.label}</a>
+                </li>
+            ))
+        }
+    </ul>
+</nav>
